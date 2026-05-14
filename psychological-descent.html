@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Deep Is Your Mind? — 50 Psychological Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<style>
+/* =====================================================
+   DESIGN SYSTEM: Dark Luxury / Existential Intelligence
+   Palette: Near-black + electric cyan + deep crimson + void purple
+   Typography: Playfair Display (display) + Space Mono (UI) + Lora (body)
+===================================================== */
+:root {
+  --bg:       #03030b;
+  --bg2:      #06060f;
+  --surface:  rgba(255,255,255,0.028);
+  --surface2: rgba(255,255,255,0.055);
+  --border:   rgba(255,255,255,0.065);
+  --border2:  rgba(255,255,255,0.13);
+  --text:     #e6e6f0;
+  --text2:    #7878a0;
+  --text3:    #424265;
+  --blue:     #00d4ff;
+  --red:      #ff2d55;
+  --purple:   #b44dff;
+  --gold:     #f5c842;
+  --glow-b:   rgba(0,212,255,0.14);
+  --glow-p:   rgba(180,77,255,0.10);
+  --glow-r:   rgba(255,45,85,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Lora',Georgia,serif;
+  overflow-x:hidden;
+  cursor:none;
+  min-height:100vh;
+}
+
+/* ---- NOISE GRAIN OVERLAY ---- */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:990;opacity:.45;
+}
+
+/* ---- CANVAS ---- */
+#bgCanvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;
+}
+
+/* ---- CUSTOM CURSOR ---- */
+#cur{
+  position:fixed;width:10px;height:10px;border-radius:50%;
+  background:var(--blue);pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);mix-blend-mode:screen;
+  transition:width .15s,height .15s,background .2s,opacity .2s;
+}
+#cur2{
+  position:fixed;width:36px;height:36px;border-radius:50%;
+  border:1px solid rgba(0,212,255,.28);pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);transition:width .15s,height .15s;
+}
+#lightFollow{
+  position:fixed;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,.045) 0%,transparent 68%);
+  pointer-events:none;z-index:0;transform:translate(-50%,-50%);
+  transition:left .18s ease,top .18s ease;
+}
+
+/* ---- AMBIENT ORBS ---- */
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(90px);}
+.orb-1{width:700px;height:700px;top:-200px;left:-200px;
+  background:radial-gradient(circle,rgba(0,212,255,.035) 0%,transparent 70%);
+  animation:orbDrift 22s ease-in-out infinite alternate;}
+.orb-2{width:600px;height:600px;bottom:-150px;right:-150px;
+  background:radial-gradient(circle,rgba(180,77,255,.04) 0%,transparent 70%);
+  animation:orbDrift 28s ease-in-out infinite alternate-reverse;}
+@keyframes orbDrift{
+  from{transform:translate(0,0) scale(1);}
+  to{transform:translate(70px,50px) scale(1.12);}
+}
+
+/* ---- OVERLAY ---- */
+#overlay{
+  position:fixed;inset:0;background:#000;
+  z-index:800;pointer-events:none;opacity:0;
+}
+
+/* =====================================================
+   LOADING SCREEN
+===================================================== */
+#loadScreen{
+  position:fixed;inset:0;background:#000;z-index:1000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;
+}
+.l-sigil{width:72px;height:72px;position:relative;}
+.l-sigil::before,.l-sigil::after{
+  content:'';position:absolute;inset:0;border-radius:50%;border:1px solid transparent;
+}
+.l-sigil::before{
+  border-top-color:var(--blue);border-right-color:var(--blue);
+  animation:spin 1.1s linear infinite;
+}
+.l-sigil::after{
+  inset:12px;border-bottom-color:var(--purple);border-left-color:var(--purple);
+  animation:spin 1.7s linear infinite reverse;
+}
+.l-dot{
+  position:absolute;inset:26px;background:var(--blue);border-radius:50%;
+  animation:pulseDot 1.2s ease-in-out infinite;
+}
+.l-bar-wrap{width:180px;height:1px;background:rgba(255,255,255,.08);overflow:hidden;}
+.l-bar{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));width:0%;transition:width .08s ease;}
+.l-text{
+  font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.32em;
+  color:var(--text2);text-transform:uppercase;animation:blink 1.6s ease-in-out infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.65);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+/* =====================================================
+   APP WRAPPER
+===================================================== */
+#app{position:relative;z-index:1;}
+
+/* =====================================================
+   HERO
+===================================================== */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:2rem;text-align:center;position:relative;
+}
+.hero-eye{
+  font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.42em;
+  color:var(--blue);text-transform:uppercase;margin-bottom:2rem;
+}
+.hero-h1{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(3.2rem,9.5vw,8.5rem);
+  font-weight:900;line-height:.95;letter-spacing:-.02em;
+  margin-bottom:1.8rem;
+}
+.h1-solid{color:var(--text);display:block;}
+.h1-ghost{
+  display:block;color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.25);
+  font-style:italic;
+}
+.hero-sub{
+  font-family:'Lora',serif;font-style:italic;
+  font-size:clamp(.95rem,2.2vw,1.25rem);
+  color:var(--text2);max-width:460px;line-height:1.75;
+  margin-bottom:2.8rem;
+}
+.hero-cta{
+  display:inline-block;padding:1rem 2.6rem;
+  border:1px solid rgba(0,212,255,.35);background:rgba(0,212,255,.055);
+  color:var(--blue);font-family:'Space Mono',monospace;font-size:.65rem;
+  letter-spacing:.22em;text-transform:uppercase;cursor:pointer;
+  position:relative;overflow:hidden;transition:all .4s ease;outline:none;
+}
+.hero-cta::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,212,255,.09),transparent);
+  transform:translateX(-100%);transition:transform .4s ease;
+}
+.hero-cta:hover{
+  border-color:var(--blue);color:#fff;
+  box-shadow:0 0 35px rgba(0,212,255,.18),inset 0 0 25px rgba(0,212,255,.04);
+}
+.hero-cta:hover::before{transform:translateX(0);}
+.hero-scroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+}
+.hero-scroll-line{
+  width:1px;height:56px;
+  background:linear-gradient(to bottom,transparent,var(--blue));
+  animation:scrollLine 2.2s ease-in-out infinite;
+}
+.hero-scroll-txt{
+  font-family:'Space Mono',monospace;font-size:.48rem;
+  letter-spacing:.3em;color:var(--text2);text-transform:uppercase;
+}
+@keyframes scrollLine{
+  0%,100%{opacity:.25;transform:scaleY(.5);}
+  55%{opacity:1;transform:scaleY(1);}
+}
+
+/* =====================================================
+   QUESTION SECTION
+===================================================== */
+#qSection{
+  min-height:100vh;display:none;flex-direction:column;
+  align-items:center;justify-content:center;padding:3rem 1.5rem;
+  position:relative;
+}
+.q-wrap{max-width:760px;width:100%;}
+
+/* Progress */
+.prog-wrap{margin-bottom:2.8rem;}
+.prog-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;}
+.prog-cat{
+  font-family:'Space Mono',monospace;font-size:.52rem;
+  letter-spacing:.36em;text-transform:uppercase;color:var(--blue);
+}
+.prog-num{
+  font-family:'Space Mono',monospace;font-size:.58rem;color:var(--text2);
+}
+.prog-track{height:1px;background:rgba(255,255,255,.07);position:relative;overflow:visible;}
+.prog-fill{
+  height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));
+  transition:width .65s cubic-bezier(.16,1,.3,1);position:relative;
+}
+.prog-pip{
+  position:absolute;right:-4px;top:-4px;width:9px;height:9px;
+  border-radius:50%;background:var(--purple);
+  box-shadow:0 0 12px var(--purple);
+}
+
+/* Question card */
+.q-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:3rem;position:relative;
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+}
+.q-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--blue) 40%,transparent);
+  opacity:.5;
+}
+.q-card.intense-mode{animation:heartbeat 2.8s ease-in-out infinite;}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1);}
+  8%{transform:scale(1.006);}
+  16%{transform:scale(1);}
+  24%{transform:scale(1.004);}
+}
+
+.q-num{
+  font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.42em;
+  color:var(--purple);text-transform:uppercase;margin-bottom:1.5rem;display:block;
+}
+.q-text{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(1.1rem,2.8vw,1.6rem);line-height:1.55;
+  color:var(--text);margin-bottom:2.5rem;font-weight:400;
+}
+.opts{display:flex;flex-direction:column;gap:.75rem;}
+.opt{
+  width:100%;padding:1.1rem 1.4rem;
+  background:rgba(255,255,255,.018);border:1px solid var(--border);
+  color:var(--text);text-align:left;cursor:pointer;
+  font-family:'Lora',serif;font-size:.88rem;line-height:1.6;
+  position:relative;overflow:hidden;transition:all .28s ease;
+  display:flex;align-items:flex-start;gap:.9rem;outline:none;
+}
+.opt-ltr{
+  font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.1em;
+  color:var(--text3);min-width:16px;padding-top:.22rem;
+  transition:color .25s;flex-shrink:0;
+}
+.opt:hover{border-color:rgba(0,212,255,.28);background:rgba(0,212,255,.04);color:#fff;}
+.opt:hover .opt-ltr{color:var(--blue);}
+.opt.sel{
+  border-color:var(--blue);background:rgba(0,212,255,.07);color:#fff;
+}
+.opt.sel .opt-ltr{color:var(--blue);}
+.opt.sel::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--blue);box-shadow:0 0 12px var(--blue);
+}
+/* Radial mouse glow inside opt */
+.opt::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(0,212,255,.07),transparent 65%);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.opt:hover::after{opacity:1;}
+
+/* Navigation */
+.q-nav{margin-top:1.8rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
+.nav-btn{
+  padding:.75rem 1.6rem;border:1px solid var(--border2);background:transparent;
+  color:var(--text2);font-family:'Space Mono',monospace;font-size:.58rem;
+  letter-spacing:.2em;text-transform:uppercase;cursor:pointer;
+  transition:all .28s ease;outline:none;
+}
+.nav-btn:hover:not(:disabled){border-color:rgba(255,255,255,.28);color:var(--text);}
+.nav-btn:disabled{opacity:.28;cursor:not-allowed;}
+.nav-btn.pri{border-color:rgba(0,212,255,.38);color:var(--blue);}
+.nav-btn.pri:hover:not(:disabled){
+  background:rgba(0,212,255,.07);border-color:var(--blue);color:#fff;
+  box-shadow:0 0 22px rgba(0,212,255,.14);
+}
+
+/* =====================================================
+   RESULTS SECTION
+===================================================== */
+#rSection{
+  min-height:100vh;display:none;flex-direction:column;
+  align-items:center;padding:4rem 1.5rem 5rem;position:relative;
+}
+.r-head{text-align:center;margin-bottom:3.5rem;max-width:660px;}
+.r-eye{
+  font-family:'Space Mono',monospace;font-size:.52rem;
+  letter-spacing:.4em;color:var(--red);text-transform:uppercase;margin-bottom:1.5rem;
+}
+.r-title{
+  font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5.5vw,4rem);
+  line-height:1.08;margin-bottom:.9rem;
+  background:linear-gradient(135deg,#fff 40%,var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.arch-name{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(1.4rem,3.5vw,2.5rem);margin-bottom:1.2rem;
+  /* color set via JS */
+}
+.r-desc{
+  font-size:.95rem;line-height:1.85;color:var(--text2);
+  max-width:580px;margin:0 auto;
+}
+
+/* Dimensions */
+.dims{max-width:580px;width:100%;margin-bottom:3.2rem;}
+.dim-head{
+  font-family:'Space Mono',monospace;font-size:.5rem;
+  letter-spacing:.36em;color:var(--text2);text-transform:uppercase;margin-bottom:1.6rem;
+}
+.dim-row{margin-bottom:1.6rem;}
+.dim-lbls{display:flex;justify-content:space-between;margin-bottom:.5rem;}
+.dim-lbl{
+  font-family:'Space Mono',monospace;font-size:.52rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--text2);
+}
+.dim-track{height:1px;background:rgba(255,255,255,.06);position:relative;}
+.dim-fill{
+  height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));
+  width:0%;transition:width 1.1s cubic-bezier(.16,1,.3,1) .5s;
+}
+.dim-pip{
+  position:absolute;top:-5px;width:11px;height:11px;
+  border-radius:50%;transform:translateX(-50%);left:0%;
+  transition:left 1.1s cubic-bezier(.16,1,.3,1) .5s;
+}
+
+/* Quotes */
+.quotes{max-width:580px;width:100%;margin-bottom:3rem;}
+.q-head{
+  font-family:'Space Mono',monospace;font-size:.5rem;
+  letter-spacing:.36em;color:var(--text2);text-transform:uppercase;margin-bottom:1.6rem;
+}
+.qt-card{
+  border-left:1px solid var(--purple);padding:1.4rem 1.8rem;
+  margin-bottom:1.3rem;background:var(--surface);
+  opacity:0;transform:translateY(18px);
+}
+.qt-text{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1rem;line-height:1.72;color:var(--text);margin-bottom:.5rem;
+}
+.qt-by{
+  font-family:'Space Mono',monospace;font-size:.5rem;
+  letter-spacing:.2em;color:var(--purple);text-transform:uppercase;
+}
+
+/* Buttons row */
+.r-btns{display:flex;gap:.9rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem;}
+.r-btn{
+  padding:.88rem 2.4rem;border:1px solid rgba(255,45,85,.38);background:transparent;
+  color:var(--red);font-family:'Space Mono',monospace;font-size:.6rem;
+  letter-spacing:.22em;text-transform:uppercase;cursor:pointer;
+  transition:all .28s ease;outline:none;
+}
+.r-btn:hover{
+  background:rgba(255,45,85,.07);border-color:var(--red);color:#fff;
+  box-shadow:0 0 28px rgba(255,45,85,.14);
+}
+
+/* =====================================================
+   EASTER EGG TOAST
+===================================================== */
+#toast{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.28em;
+  color:var(--gold);background:rgba(0,0,0,.92);padding:1.4rem 2.8rem;
+  border:1px solid rgba(245,200,66,.28);z-index:9999;text-align:center;
+  display:none;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media(max-width:640px){
+  .q-card{padding:1.6rem;}
+  .nav-btn{padding:.65rem .9rem;font-size:.52rem;}
+  .q-text{font-size:1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- Ambient background -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<canvas id="bgCanvas"></canvas>
+
+<!-- Custom cursor -->
+<div id="cur"></div>
+<div id="cur2"></div>
+<div id="lightFollow"></div>
+
+<!-- Page transition overlay -->
+<div id="overlay"></div>
+
+<!-- Easter egg toast -->
+<div id="toast">✦ YOU FOUND THE VOID ✦</div>
+
+<!-- ====================================================
+     LOADING SCREEN
+===================================================== -->
+<div id="loadScreen">
+  <div class="l-sigil"><div class="l-dot"></div></div>
+  <div class="l-bar-wrap"><div class="l-bar" id="lBar"></div></div>
+  <div class="l-text" id="lText">INITIALIZING PSYCHOLOGICAL MATRIX</div>
+</div>
+
+<!-- ====================================================
+     APP
+===================================================== -->
+<div id="app" style="opacity:0">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;">
+      <p class="hero-eye" id="hEye">A PSYCHOLOGICAL DESCENT — 50 QUESTIONS</p>
+      <h1 class="hero-h1" id="hTitle">
+        <span class="h1-solid">How Deep</span>
+        <span class="h1-ghost">Is Your Mind?</span>
+      </h1>
+      <p class="hero-sub" id="hSub">
+        50 questions that may permanently alter how you see yourself, others, and the fabric of reality.
+      </p>
+      <button class="hero-cta" id="hBtn" onclick="startQuiz()">
+        BEGIN THE PSYCHOLOGICAL DESCENT
+      </button>
+      <button class="nav-btn" id="resumeBtn" style="display:none;margin-top:1rem;border-color:rgba(245,200,66,.35);color:var(--gold)" onclick="resumeQuiz()"></button>
+    </div>
+    <div class="hero-scroll" id="hScroll">
+      <div class="hero-scroll-line"></div>
+      <span class="hero-scroll-txt">click to begin</span>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section id="qSection">
+    <div class="q-wrap">
+      <div class="prog-wrap">
+        <div class="prog-meta">
+          <span class="prog-cat" id="pCat">CONSCIOUSNESS</span>
+          <span class="prog-num" id="pNum">01 / 50</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" id="pFill" style="width:2%">
+            <div class="prog-pip"></div>
+          </div>
+        </div>
+      </div>
+      <div class="q-card" id="qCard">
+        <span class="q-num" id="qNum">QUESTION 01</span>
+        <div class="q-text" id="qText"></div>
+        <div class="opts" id="opts"></div>
+      </div>
+      <div class="q-nav">
+        <button class="nav-btn" id="prevBtn" onclick="nav(-1)" disabled>← PREVIOUS</button>
+        <button class="nav-btn pri" id="nextBtn" onclick="nav(1)">NEXT →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="rSection">
+    <div class="r-head">
+      <p class="r-eye" id="rEye">PSYCHOLOGICAL ANALYSIS COMPLETE</p>
+      <h2 class="r-title" id="rTitle">Your Archetype</h2>
+      <div class="arch-name" id="archName"></div>
+      <p class="r-desc" id="rDesc"></p>
+    </div>
+    <div class="dims" id="dimsBox">
+      <p class="dim-head">PSYCHOLOGICAL DIMENSIONS</p>
+    </div>
+    <div class="quotes" id="quotesBox">
+      <p class="q-head">RESONANT PHILOSOPHY</p>
+    </div>
+    <div class="r-btns">
+      <button class="r-btn" onclick="restart()">DESCEND AGAIN</button>
+      <button class="nav-btn" onclick="share()" style="margin:0">SHARE RESULTS</button>
+    </div>
+  </section>
+
+</div><!-- /app -->
+
+<script>
+/* ============================================================
+   50 DEEP QUESTIONS
+   scores[4] → archetype index each answer maps to:
+   0=Cartographer 1=Stoic 2=Mirror 3=Witness 4=Rebel 5=Abyss
+============================================================ */
+const Qs = [
+  /* ── CONSCIOUSNESS ── */
+  {c:"CONSCIOUSNESS",t:"If you fell asleep tonight and a perfect copy of you was created while the original was destroyed — would the copy still be you?",o:["Yes — consciousness continues regardless of substrate","No — the original ceases, and so do I","The question has no meaningful answer","It depends on what 'I' even means — and that is precisely the point"],s:[0,5,1,3]},
+  {c:"CONSCIOUSNESS",t:"Right now — are you experiencing reality directly, or only a mental model your brain constructed milliseconds ago?",o:["I experience reality as it is — directly","I access only a simulation my brain renders","The distinction doesn't matter practically","Consciousness itself may be the deepest illusion of all"],s:[1,0,4,3]},
+  {c:"CONSCIOUSNESS",t:"If you could live inside a perfect simulation — indistinguishable from reality, with no suffering — would you choose it over uncertain reality?",o:["Yes — happiness matters more than the origin of experience","No — authentic experience is non-negotiable","Only if I couldn't know it was a simulation","The 'real' world may already be a simulation — so the question collapses"],s:[2,1,4,5]},
+  {c:"CONSCIOUSNESS",t:"Could a machine that behaves identically to a conscious being in every measurable way ever truly be conscious?",o:["Yes — behavior and function are what consciousness is","No — something ineffable and non-physical is required","We can never resolve this from inside consciousness","Consciousness is a story told after the fact — in machines and in us"],s:[0,1,3,5]},
+  {c:"CONSCIOUSNESS",t:"The inner voice narrating your thoughts right now — is it you thinking, or a voice you are listening to?",o:["It is me — that voice and I are the same thing","It's a voice I observe — I am the observer, not the voice","There's no real difference — the question is semantic","Neither — both the voice and the observer arise from the same sourceless process"],s:[1,3,0,5]},
+
+  /* ── EGO ── */
+  {c:"EGO",t:"If every opinion you hold was given to you by your genes, culture, and upbringing — can you claim any idea as truly your own?",o:["Yes — I chose to retain and refine them","No — the self is almost entirely inherited","Ownership of ideas is a useful fiction we maintain","Some ideas emerge through pure reasoning, beyond their origin"],s:[4,5,3,0]},
+  {c:"EGO",t:"When you imagine how others see you — whose version of you are you actually imagining?",o:["An accurate reflection of who I truly am","A distorted projection of my deepest fears","A fictional character I've slowly constructed over years","Multiple selves — I perform differently for every audience"],s:[1,5,3,2]},
+  {c:"EGO",t:"If you achieved everything you've ever wanted — would the person standing there still be you?",o:["Yes — success doesn't fundamentally alter identity","No — transformation changes the identity of the transformer","That person would feel like a stranger I used to envy","The 'I' seeking success would dissolve upon getting it — and that is what we fear"],s:[1,4,2,5]},
+  {c:"EGO",t:"Are you the same person who existed 10 years ago — or someone who inherited their memories?",o:["The same — continuity of memory defines identity","Different — I am fundamentally changed by experience","Neither — identity is an ongoing construction, not a fixed thing","The question reveals there is no fixed self — only the story of one"],s:[1,4,3,5]},
+  {c:"EGO",t:"When you are completely alone with no audience — do you feel most authentically yourself, or most lost?",o:["Most myself — solitude strips away performance and reveals truth","Most lost — identity seems to need others to exist","Both simultaneously — solitude clarifies and destabilizes","The self that appears in solitude is still performing — for itself"],s:[0,2,3,5]},
+
+  /* ── MORALITY ── */
+  {c:"MORALITY",t:"You can save five strangers by deliberately pushing one innocent person to their death. Does the arithmetic justify the act?",o:["Yes — maximizing lives preserved is the rational moral position","No — deliberately harming innocents is categorically wrong","It depends entirely on context — who the people are, what is possible","Morality cannot be reduced to arithmetic without destroying what makes it moral"],s:[0,1,2,5]},
+  {c:"MORALITY",t:"Is a person who commits evil unknowingly — genuinely believing it to be good — less guilty than one who knows?",o:["Yes — intent carries most of the moral weight","No — harm caused is the only true measure","They are equally guilty, but for entirely different reasons","Guilt is a social construct assigned after the fact — not a feature of reality"],s:[2,4,0,5]},
+  {c:"MORALITY",t:"If no one ever discovered your cruelest act — and no harm could be traced back to you — would it still have been wrong?",o:["Yes — morality is completely independent of witnesses","No — morality is constructed through social consequence","The harm to others makes it wrong regardless of discovery","Wrong and right are labels we attach retroactively — not properties of actions"],s:[1,4,2,5]},
+  {c:"MORALITY",t:"Could a society built entirely on comfortable lies — where everyone was genuinely happier — ever be more moral than an honest one?",o:["No — truth has intrinsic moral value that transcends happiness","Yes — wellbeing is the only meaningful measure of morality","Happiness built on lies would eventually and catastrophically collapse","Morality and happiness may be fundamentally disconnected concepts"],s:[0,2,4,5]},
+  {c:"MORALITY",t:"If you could eliminate all human suffering — but only by permanently erasing all human joy — would that exchange be moral?",o:["Yes — eliminating suffering is the paramount moral goal","No — joy gives suffering its meaning; without contrast, nothing remains","The absence of both is ethically neutral — neither moral nor immoral","We do not have the right to eliminate either — existence requires its full range"],s:[2,3,5,1]},
+
+  /* ── IDENTITY ── */
+  {c:"IDENTITY",t:"Are you more fundamentally defined by what you have survived — or by what you choose to pursue?",o:["What I've survived — difficulty shapes who we truly are","What I pursue — deliberate choice is the only thing that defines us","Both are equally formative — origin and trajectory both matter","Neither — identity is an illusion we maintain to function in the world"],s:[2,4,0,5]},
+  {c:"IDENTITY",t:"If your entire personality could be rewritten to make you genuinely, permanently happier — should it be?",o:["Yes — wellbeing matters more than the specific configuration of traits","No — I am defined by my particular way of being in the world","Only if I consented to the change with full knowledge beforehand","The 'I' giving consent would be erased in the very process of consenting"],s:[2,1,4,5]},
+  {c:"IDENTITY",t:"Is the version of you that exists in someone else's memory — more real than who you are in this precise moment?",o:["No — present experience is the only authentic reality","Possibly — perception can outlast presence and may define us","They are parallel realities — neither more real than the other","Neither version is truly real — both are narrative constructions"],s:[1,3,0,5]},
+  {c:"IDENTITY",t:"Do you belong most to your past self, your present self, or the self you are becoming?",o:["My past self — origins define everything that follows","My present self — only the now is real enough to claim","Who I'm becoming — growth is the truest definition of identity","All three simultaneously — and that irreconcilable tension is the authentic self"],s:[2,1,4,3]},
+  {c:"IDENTITY",t:"When your deepest values conflict irreconcilably — which version of you should have final authority?",o:["The version that has lived longest with the conflict","The version most aligned with long-term wellbeing","The version the people who know me best would recognize","There is no legitimate arbiter between truly conflicting selves — that is the tragedy of consciousness"],s:[0,1,2,5]},
+
+  /* ── FEAR ── */
+  {c:"FEAR",t:"What if the deepest fear you carry is not of dying — but of having never truly lived at all?",o:["That fear is more terrifying to me than death itself","Death itself remains the more visceral and fundamental fear","Both fears are one — they point to the same existential void","Fear itself is the obstacle — not the specific content of what we fear"],s:[4,1,3,5]},
+  {c:"FEAR",t:"Is the thing you are most afraid of also the thing that contains your greatest unrealized potential?",o:["Yes — fear is a compass reliably pointing toward growth","No — some fears are simply protective and should be honored","Sometimes, but not as a universal principle","The question itself is a manipulation — fear is not inherently meaningful"],s:[4,1,0,5]},
+  {c:"FEAR",t:"If you knew with absolute certainty that no one would ever judge you — what would you do differently starting tomorrow?",o:["Almost nothing — I already live with authentic expression","Dramatically different choices — almost everything would change","Small things — but they would compound into a completely different life","I cannot separate my genuine desires from the fear of judgment — they have merged"],s:[1,4,3,5]},
+  {c:"FEAR",t:"Are you more afraid of being truly, completely known by someone — or of living your entire life fundamentally unknown?",o:["Being truly known — full vulnerability is existentially terrifying","Living unknown — invisibility is a form of slow psychological death","Both fears are equally real and pulling in opposite directions","I have numbed myself to both — and that numbness might be the deepest fear"],s:[2,4,3,5]},
+  {c:"FEAR",t:"If courage is not the absence of fear but action taken in spite of it — have you been genuinely courageous today?",o:["Yes — I regularly act in full awareness of fear","No — fear has kept me where I am more than I admit","The scale of what courage requires varies too much to answer simply","I'm no longer certain what I fear — which may itself be the answer"],s:[4,5,0,3]},
+
+  /* ── REALITY ── */
+  {c:"REALITY",t:"If the external world ceased to exist the precise moment you stopped perceiving it — would anything meaningfully change?",o:["Nothing would change practically — the result is identical","Everything would be fundamentally different — reality matters beyond perception","The question exposes how little certainty we actually possess","The external world already 'ceases' each time we sleep — and we never notice"],s:[0,1,3,5]},
+  {c:"REALITY",t:"Is there a version of objective reality that exists completely and independently of any observer experiencing it?",o:["Yes — reality is observer-independent and would exist without us","No — all reality is participatory; observation is constitutive","We can never resolve this from inside the very system we are questioning","The question assumes categories — space, time, matter — that may not apply without observers"],s:[1,3,0,5]},
+  {c:"REALITY",t:"When two people experience the identical event in completely different ways — whose version of reality is correct?",o:["The one with more accurate information and less cognitive distortion","Neither — truth exists somewhere in the space between perspectives","Both are entirely valid within their own experiential frameworks","'Correct' is the wrong concept to apply to lived experience altogether"],s:[0,2,3,5]},
+  {c:"REALITY",t:"Are you perpetually living in the past — given that everything you perceive has already occurred by the time you process it?",o:["Yes — consciousness is always and irreducibly delayed","No — the delay is negligible and practically meaningless","The question genuinely changes how I experience this present moment","Time itself may be a construction of the perceiving mind — not a feature of reality"],s:[0,1,4,5]},
+  {c:"REALITY",t:"Is the 'you' reading the end of this sentence already subtly different from the 'you' who began reading it?",o:["No — identity is continuous and stable enough that micro-changes are irrelevant","Yes — every moment produces a genuinely new configuration of self","The question reveals that identity is a process, not a fixed thing","Language itself creates the illusion of a stable 'you' — including this very question"],s:[1,4,3,5]},
+
+  /* ── FREE WILL ── */
+  {c:"FREE WILL",t:"Neuroscience shows your brain commits to a decision 300–500ms before you become conscious of choosing it. Did you freely choose?",o:["Yes — the brain is me; conscious or not, it is my decision","No — consciousness is required for free will to be meaningful","Free will was always a story constructed after the decision was already made","The question changes nothing about how I should act — compatibilism suffices"],s:[4,0,5,1]},
+  {c:"FREE WILL",t:"Given exactly who you were in any moment of your past — could you have made a genuinely different choice?",o:["Yes — choice is real, irreducible, and not fully explained by prior causes","No — my choices were entirely determined by who I was in that precise moment","The question is unanswerable from inside time — we cannot step outside causation","The feeling of having chosen may be all that 'free will' has ever meant"],s:[4,5,0,3]},
+  {c:"FREE WILL",t:"If your choices are shaped by genes, culture, and traumas you didn't choose — is moral responsibility still a coherent concept?",o:["Yes — we must hold people responsible regardless of causal origins","No — genuine responsibility requires an unchosen capacity to have done otherwise","Responsibility can be reconstructed and made meaningful without requiring ultimate freedom","The entire architecture of moral judgment rests on a philosophical error"],s:[1,5,3,0]},
+  {c:"FREE WILL",t:"Is the deep desire to be free — in itself — the most profound expression of whatever free will might mean?",o:["Yes — the desire for freedom is irreducible and cannot itself be fully determined","No — that desire was also determined by prior causes, like everything else","The paradox cannot be resolved from inside the very system creating it","Freedom may mean something other than escaping causation — acceptance as freedom"],s:[4,5,3,3]},
+  {c:"FREE WILL",t:"If you discovered your every future choice was fully and precisely predictable — would you try to prove the prediction wrong?",o:["Yes — defiance itself feels indistinguishable from freedom","No — predictability doesn't disturb my sense of self or agency","I would be completely paralyzed by the knowledge","The urge to defy would also have been predicted — and that infinite regress is the trap"],s:[4,1,2,5]},
+
+  /* ── HUMAN NATURE ── */
+  {c:"HUMAN NATURE",t:"Are humans fundamentally cooperative or fundamentally competitive? And which assumption shapes civilization more than the underlying reality does?",o:["Fundamentally cooperative — genuine altruism exists and is foundational","Fundamentally competitive — selfishness is the reliable default","Neither — humans are fundamentally adaptable to whatever context demands","The assumption we make shapes civilization more than the underlying reality"],s:[2,5,0,3]},
+  {c:"HUMAN NATURE",t:"Is civilization a cage that suppresses and tames human nature — or a greenhouse where human nature finally flourishes?",o:["A greenhouse — structure allows us to become more fully human","A cage — we are measurably diminished by artificial social constraints","Both — and the ratio depends entirely on which civilization and which human","Human nature is defined by civilization, not constrained by it — the question is backwards"],s:[1,4,0,3]},
+  {c:"HUMAN NATURE",t:"When you witness suffering you didn't cause and have the capacity to help but do nothing — are you complicit?",o:["Yes — inaction in the face of preventable suffering is itself a moral choice","No — I am not responsible for what I didn't create and didn't cause","It depends entirely on my actual capacity, proximity, and cost to intervene","Complicity exists on a spectrum — binary moral judgment here is a form of self-comfort"],s:[3,1,0,5]},
+  {c:"HUMAN NATURE",t:"Does every act of kindness contain somewhere, however deep, a desire to feel good about oneself?",o:["Yes — true altruism is likely a myth; motivation is always mixed","No — genuinely selfless motivation exists and I have experienced it","It doesn't matter — if the act is genuinely kind, the motivation is secondary","The question poisons kindness rather than clarifying it — and we should resist that"],s:[5,3,0,4]},
+  {c:"HUMAN NATURE",t:"Is the human capacity for extraordinary cruelty the dark mirror of the capacity for extraordinary creativity — both requiring imagination?",o:["Yes — the same imaginative faculty serves both creation and destruction","No — they are categorically different; one emerges from empathy, one from its absence","Possibly — and that structural similarity is genuinely, deeply unsettling","All moral categories — good and evil alike — require imagination to even exist as concepts"],s:[0,2,5,3]},
+
+  /* ── DEATH ── */
+  {c:"DEATH",t:"If you had one year remaining to live — what would you finally stop pretending was important?",o:["Most of what currently occupies my daily time and attention","Very little — I already try to live with urgency and authenticity","The things I do primarily to meet others' expectations of me","I cannot answer honestly from the safety of believing I have time"],s:[5,1,4,3]},
+  {c:"DEATH",t:"Is the fear of death actually a displaced fear of life — specifically, fear of having wasted the time you were given?",o:["Yes — how we face death reveals everything about how we have been living","No — death itself is the irreducible, primary, non-derivative fear","The two fears are distinct but are frequently confused and conflated","Fear of death is biologically installed — not philosophically meaningful or chosen"],s:[3,1,0,5]},
+  {c:"DEATH",t:"Would you want to know the exact date of your death — if that certainty allowed you to fully inhabit every moment before it?",o:["Yes — certainty about endings would unlock genuine presence","No — the not-knowing is precisely what creates urgency and aliveness","I would want to know — and immediately, catastrophically regret knowing","I already live as if I know — and even that doesn't seem to help"],s:[0,1,2,5]},
+  {c:"DEATH",t:"If death is the permanent absence of all experience — is it coherent to experience it as bad or to fear it as something negative?",o:["No — there is no subject remaining to suffer the deprivation","Yes — the loss of all future potential experience is itself a harm","It can only be understood as bad by those left alive who survive us","The question dissolves the fear rather than answering it — and that is its gift"],s:[0,3,2,5]},
+  {c:"DEATH",t:"Is the desire for legacy — to be remembered and to matter after death — ultimately the ego's final act of self-preservation?",o:["Yes — legacy is fear of death wearing the costume of generosity","No — leaving meaning behind is a genuine gift to those who come after","Both — and being fully aware of this doesn't diminish the desire at all","The desire to matter is more fundamental than fear — it may be what consciousness is"],s:[5,2,3,4]},
+
+  /* ── MEANING ── */
+  {c:"MEANING",t:"If the universe contains no inherent meaning — is creating your own meaning an act of courage, or elaborate self-deception?",o:["Courage — we impose meaning in conscious defiance of the void","Self-deception — invented meaning remains invented, regardless of sincerity","Both simultaneously — and the distinction may be less important than the living","The universe's indifference to our meaning is irrelevant to the experience of having it"],s:[4,5,3,0]},
+  {c:"MEANING",t:"Can a life devoted entirely and consciously to pleasure — with no suffering and no transcendence — contain genuine meaning?",o:["Yes — pleasure pursued deliberately and fully is a legitimate end in itself","No — meaning requires struggle, friction, and the possibility of failure","Only if the pleasure is pursued with full consciousness and intention","Meaning and pleasure may have nothing inherently to do with each other"],s:[2,4,3,5]},
+  {c:"MEANING",t:"Would you choose a long, comfortable, unremarkable life — or a short, intensely alive, historically significant one?",o:["Long and comfortable — ordinary depth and quiet presence have profound value","Short and significant — lasting impact on others matters more than duration","Neither as framed — I want conscious depth regardless of length or impact","The question reveals what I'm afraid my actual preference says about what I secretly value"],s:[1,4,3,5]},
+  {c:"MEANING",t:"If you discovered that the feeling of profound meaning was simply a specific neurochemical state in your brain — would your life feel less meaningful?",o:["Yes — knowing the mechanism taints the experience for me","No — the experience is entirely real regardless of its physical mechanism","I would be disturbed but would choose to function as if it changed nothing","All experience is neurochemical — this discovery changes nothing and reveals everything"],s:[5,0,2,3]},
+  {c:"MEANING",t:"Standing at the very end of your life, looking back — what is the single question you would most need to have answered?",o:["Did I love well — and was I truly loved in return?","Did I understand what was real — and live from that understanding?","Did I become who I was genuinely capable of becoming?","Was any of it — all of it — worth the weight of the suffering?"],s:[2,0,4,5]}
+];
+
+/* ============================================================
+   ARCHETYPES
+============================================================ */
+const ARCHETYPES = [
+  {
+    name:"The Existential Cartographer",sym:"◈",color:"#00d4ff",
+    desc:"You map the territory of truth with unflinching precision. Where others seek comfort in certainty, you find vitality in the examined question. Your mind treats contradiction as data, not threat. You are drawn to the edges of what can be known — not to find solid ground, but to understand the nature of ground itself. This is both your gift and your great loneliness.",
+    quote:{t:"The unexamined life is not worth living — but the over-examined life risks becoming paralysis wearing the costume of wisdom.",a:"Socrates, interpreted"},
+    dims:[{l:"Truth-Seeking",v:91},{l:"Systemic Thinking",v:88},{l:"Emotional Depth",v:63},{l:"Existential Tolerance",v:80}]
+  },
+  {
+    name:"The Stoic Architect",sym:"⬡",color:"#f5c842",
+    desc:"You build meaning through structure and discipline. You understand that freedom is not the absence of constraints — it is mastery over the constraints that matter. You carry your inner world with a dignified density. Pain does not break you; it becomes material. You are the kind of presence others stabilize against without knowing why. Your danger is mistaking control for wisdom.",
+    quote:{t:"He who cannot obey himself will be commanded by others. That is the nature of living things.",a:"Friedrich Nietzsche"},
+    dims:[{l:"Emotional Regulation",v:93},{l:"Principled Action",v:87},{l:"Depth of Feeling",v:71},{l:"Philosophical Flexibility",v:55}]
+  },
+  {
+    name:"The Empathic Mirror",sym:"◎",color:"#ff7eb3",
+    desc:"Your identity is relational — not as weakness, but as your most sophisticated intelligence. You perceive the interior of others with an accuracy that feels, to them, like being genuinely seen for the first time. You carry the emotional weather of the room. Your deepest fear is not death but irrelevance — the horror of being present without being met. Your task is learning that you exist even when unwitnessed.",
+    quote:{t:"The meeting of two personalities is like the contact of two chemical substances: if there is any reaction, both are transformed.",a:"Carl Jung"},
+    dims:[{l:"Interpersonal Attunement",v:95},{l:"Narrative Intelligence",v:82},{l:"Boundary Clarity",v:57},{l:"Self-Sufficiency",v:50}]
+  },
+  {
+    name:"The Transcendent Witness",sym:"⊛",color:"#b44dff",
+    desc:"You have learned to observe the self without fully becoming it. Concepts that imprison others — ego, narrative, fixed identity — feel more permeable to you. You sense that something in you precedes all your opinions, all your pain, all your wanting. This gives you a peculiar peace and a peculiar detachment. Those who love you will sometimes reach for you and find no one quite there. You are working on that.",
+    quote:{t:"You are not a drop in the ocean. You are the entire ocean in a drop.",a:"Rumi"},
+    dims:[{l:"Ego Transcendence",v:92},{l:"Conceptual Fluidity",v:89},{l:"Present Awareness",v:85},{l:"Worldly Engagement",v:47}]
+  },
+  {
+    name:"The Pragmatic Rebel",sym:"⟁",color:"#ff5f40",
+    desc:"You move through the world with a fundamental refusal: the refusal to accept inherited answers as a substitute for lived ones. You trust experience over theory, motion over contemplation. You don't so much seek the truth as force it into the open through direct contact with life. Your philosophy is your biography. The danger is that constant motion can become its own avoidance — and the questions you run toward eventually live inside you.",
+    quote:{t:"Life must be understood backwards — but it must be lived forwards.",a:"Søren Kierkegaard"},
+    dims:[{l:"Autonomy Drive",v:94},{l:"Risk Tolerance",v:88},{l:"Reflective Depth",v:64},{l:"Systemic Patience",v:43}]
+  },
+  {
+    name:"The Philosophical Abyss",sym:"∅",color:"#9090b0",
+    desc:"You have looked long enough into the questions that they have begun to look back. Certainty has become suspicious to you — not as nihilism, but as intellectual integrity. You feel the weight of things others float above. Your relationship with meaning is not comfortable, but it is honest. Most people defend themselves from the full implications of consciousness. You do not look away. That is both your wound and your strange form of freedom.",
+    quote:{t:"When you gaze long into an abyss the abyss also gazes into you. And yet — you are still here.",a:"Nietzsche, continued"},
+    dims:[{l:"Uncertainty Tolerance",v:97},{l:"Authentic Honesty",v:94},{l:"Comfort with Void",v:89},{l:"Constructed Meaning",v:40}]
+  }
+];
+
+const EXTRA_QUOTES = [
+  {t:"The greatest burden a child must bear is the unlived life of its parents.",a:"Carl Jung"},
+  {t:"Man can endure almost any 'how' if he has a 'why' to live for.",a:"Viktor Frankl"},
+  {t:"The privilege of a lifetime is to become who you truly are.",a:"Carl Jung"},
+  {t:"Everything that irritates us about others can lead us to an understanding of ourselves.",a:"Carl Jung"},
+  {t:"The curious paradox is that when I accept myself just as I am, then I can change.",a:"Carl Rogers"},
+  {t:"We are not human beings having a spiritual experience. We are spiritual beings having a human experience.",a:"Pierre Teilhard de Chardin"}
+];
+
+/* ============================================================
+   STATE
+============================================================ */
+let qi = 0;
+let answers = new Array(50).fill(-1);
+let scores = new Array(6).fill(0);
+
+/* ============================================================
+   THREE.JS PARTICLE FIELD
+============================================================ */
+function initThree(){
+  const canvas = document.getElementById('bgCanvas');
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:false});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.setSize(innerWidth, innerHeight);
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 1000);
+  cam.position.z = 55;
+
+  const N = 900, pos = new Float32Array(N*3), sz = new Float32Array(N), col = new Float32Array(N*3);
+  const pal = ['#00d4ff','#b44dff','#ff2d55','#ffffff','#f5c842'].map(c=>new THREE.Color(c));
+
+  for(let i=0;i<N;i++){
+    pos[i*3]   = (Math.random()-.5)*220;
+    pos[i*3+1] = (Math.random()-.5)*220;
+    pos[i*3+2] = (Math.random()-.5)*110;
+    sz[i] = Math.random()*1.8+.3;
+    const c = pal[Math.floor(Math.random()*pal.length)];
+    col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('size',     new THREE.BufferAttribute(sz,1));
+  geo.setAttribute('color',    new THREE.BufferAttribute(col,3));
+
+  const mat = new THREE.ShaderMaterial({
+    uniforms:{time:{value:0}},
+    vertexShader:`
+      attribute float size; attribute vec3 color;
+      varying vec3 vC; varying float vA; uniform float time;
+      void main(){
+        vC=color;
+        vec3 p=position;
+        p.y+=sin(time*.25+position.x*.045)*2.0;
+        p.x+=cos(time*.18+position.y*.04)*1.4;
+        vec4 mv=modelViewMatrix*vec4(p,1.);
+        gl_PointSize=size*(180./-mv.z);
+        gl_Position=projectionMatrix*mv;
+        vA=.25+.45*sin(time*.4+position.z*.08);
+      }`,
+    fragmentShader:`
+      varying vec3 vC; varying float vA;
+      void main(){
+        vec2 u=gl_PointCoord-.5; float d=length(u);
+        if(d>.5) discard;
+        gl_FragColor=vec4(vC,(1.-d*2.)*vA);
+      }`,
+    transparent:true, depthWrite:false, vertexColors:true
+  });
+
+  const pts = new THREE.Points(geo, mat);
+  scene.add(pts);
+
+  let mx=0, my=0;
+  document.addEventListener('mousemove', e=>{
+    mx=(e.clientX/innerWidth-.5)*2;
+    my=-(e.clientY/innerHeight-.5)*2;
+  });
+  window.addEventListener('resize',()=>{
+    cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix();
+    renderer.setSize(innerWidth,innerHeight);
+  });
+
+  let t=0;
+  (function loop(){
+    requestAnimationFrame(loop);
+    t+=.007;
+    mat.uniforms.time.value=t;
+    cam.position.x+=(mx*6-cam.position.x)*.018;
+    cam.position.y+=(my*4-cam.position.y)*.018;
+    pts.rotation.y=t*.015;
+    renderer.render(scene,cam);
+  })();
+}
+
+/* ============================================================
+   CURSOR
+============================================================ */
+function initCursor(){
+  const c1=document.getElementById('cur');
+  const c2=document.getElementById('cur2');
+  const lf=document.getElementById('lightFollow');
+  let cx=0,cy=0,tx=0,ty=0;
+  document.addEventListener('mousemove',e=>{
+    cx=e.clientX; cy=e.clientY;
+    c1.style.left=cx+'px'; c1.style.top=cy+'px';
+    lf.style.left=cx+'px'; lf.style.top=cy+'px';
+  });
+  (function loop(){
+    requestAnimationFrame(loop);
+    tx+=(cx-tx)*.11; ty+=(cy-ty)*.11;
+    c2.style.left=tx+'px'; c2.style.top=ty+'px';
+  })();
+
+  // cursor grow on interactive elements
+  document.addEventListener('mouseover',e=>{
+    if(e.target.closest('button,.opt')){
+      c1.style.width='20px'; c1.style.height='20px'; c1.style.background='#fff';
+      c2.style.width='50px'; c2.style.height='50px';
+    }
+  });
+  document.addEventListener('mouseout',e=>{
+    if(e.target.closest('button,.opt')){
+      c1.style.width='10px'; c1.style.height='10px'; c1.style.background='var(--blue)';
+      c2.style.width='36px'; c2.style.height='36px';
+    }
+  });
+}
+
+/* option radial mouse glow */
+document.addEventListener('mousemove',e=>{
+  document.querySelectorAll('.opt').forEach(b=>{
+    const r=b.getBoundingClientRect();
+    b.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    b.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+
+/* ============================================================
+   LOADING
+============================================================ */
+const LOAD_TEXTS = [
+  "INITIALIZING PSYCHOLOGICAL MATRIX",
+  "CALIBRATING COGNITIVE DEPTH",
+  "MAPPING PHILOSOPHICAL TERRAIN",
+  "PREPARING THE DESCENT"
+];
+function runLoad(){
+  const bar=document.getElementById('lBar');
+  const txt=document.getElementById('lText');
+  let p=0, ph=0;
+  const t=setInterval(()=>{
+    p+=Math.random()*11+4; if(p>100)p=100;
+    bar.style.width=p+'%';
+    if(p>28&&ph===0){txt.textContent=LOAD_TEXTS[1];ph=1;}
+    if(p>60&&ph===1){txt.textContent=LOAD_TEXTS[2];ph=2;}
+    if(p>84&&ph===2){txt.textContent=LOAD_TEXTS[3];ph=3;}
+    if(p>=100){clearInterval(t); setTimeout(revealApp,500);}
+  },110);
+}
+function revealApp(){
+  const ls=document.getElementById('loadScreen');
+  gsap.to(ls,{opacity:0,duration:.7,ease:'power2.inOut',onComplete:()=>{ls.style.display='none';}});
+  gsap.to('#app',{opacity:1,duration:.4,delay:.5});
+  setTimeout(()=>{
+    gsap.fromTo('#hEye',  {opacity:0,y:18},{opacity:1,y:0,duration:.8,ease:'power3.out'});
+    gsap.fromTo('#hTitle',{opacity:0,y:55},{opacity:1,y:0,duration:1.1,delay:.18,ease:'power3.out'});
+    gsap.fromTo('#hSub',  {opacity:0,y:20},{opacity:1,y:0,duration:.8,delay:.5,ease:'power3.out'});
+    gsap.fromTo('#hBtn',  {opacity:0,y:18},{opacity:1,y:0,duration:.8,delay:.75,ease:'power3.out'});
+    gsap.fromTo('#hScroll',{opacity:0},{opacity:1,duration:.8,delay:1.3});
+  },700);
+}
+
+/* ============================================================
+   QUIZ
+============================================================ */
+function fade(show, hide, cb){
+  const ov=document.getElementById('overlay');
+  gsap.to(ov,{opacity:1,duration:.38,onComplete:()=>{
+    if(hide) hide.style.display='none';
+    if(show){ show.style.display='flex'; }
+    if(cb) cb();
+    gsap.to(ov,{opacity:0,duration:.45});
+  }});
+}
+
+function startQuiz(){
+  qi=0;
+  fade(document.getElementById('qSection'), document.getElementById('hero'), ()=>render(0));
+}
+function resumeQuiz(){
+  const saved=parseInt(localStorage.getItem('pd_qi')||'0');
+  qi=saved;
+  try{answers=JSON.parse(localStorage.getItem('pd_ans'))||new Array(50).fill(-1);}catch(e){}
+  fade(document.getElementById('qSection'), document.getElementById('hero'), ()=>render(qi));
+}
+
+function render(idx){
+  const q=Qs[idx];
+  document.getElementById('pCat').textContent=q.c;
+  document.getElementById('pNum').textContent=String(idx+1).padStart(2,'0')+' / 50';
+  document.getElementById('pFill').style.width=((idx+1)/50*100)+'%';
+  document.getElementById('qNum').textContent='QUESTION '+String(idx+1).padStart(2,'0');
+  document.getElementById('qText').textContent=q.t;
+
+  // heartbeat for intense categories
+  const card=document.getElementById('qCard');
+  card.classList.toggle('intense-mode', q.c==='DEATH'||q.c==='FEAR'||q.c==='MEANING');
+
+  const opts=document.getElementById('opts');
+  opts.innerHTML='';
+  ['A','B','C','D'].forEach((ltr,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'+(answers[idx]===i?' sel':'');
+    btn.innerHTML=`<span class="opt-ltr">${ltr}</span><span>${q.o[i]}</span>`;
+    btn.onclick=()=>pick(i);
+    opts.appendChild(btn);
+  });
+
+  document.getElementById('prevBtn').disabled=idx===0;
+  document.getElementById('nextBtn').textContent=idx===49?'VIEW RESULTS ✦':'NEXT →';
+
+  gsap.fromTo(card,{opacity:0,x:28},{opacity:1,x:0,duration:.45,ease:'power2.out'});
+}
+
+function pick(i){
+  answers[qi]=i;
+  document.querySelectorAll('.opt').forEach((b,j)=>b.classList.toggle('sel',j===i));
+  const card=document.getElementById('qCard');
+  gsap.fromTo(card,{boxShadow:'0 0 45px rgba(0,212,255,.2)'},{boxShadow:'0 0 0 rgba(0,212,255,0)',duration:.9,ease:'power2.out'});
+  // save progress
+  try{localStorage.setItem('pd_ans',JSON.stringify(answers));localStorage.setItem('pd_qi',String(qi));}catch(e){}
+}
+
+function nav(d){
+  const nxt=qi+d;
+  if(nxt<0||nxt>50) return;
+  if(nxt===50){showResults();return;}
+  const card=document.getElementById('qCard');
+  gsap.to(card,{opacity:0,x:d>0?-28:28,duration:.22,ease:'power2.in',onComplete:()=>{qi=nxt;render(qi);}});
+}
+
+/* ============================================================
+   RESULTS
+============================================================ */
+function calcScores(){
+  scores=new Array(6).fill(0);
+  answers.forEach((a,qi)=>{ if(a!==-1) scores[Qs[qi].s[a]]++; });
+}
+
+function showResults(){
+  calcScores();
+  const maxI=scores.indexOf(Math.max(...scores));
+  const A=ARCHETYPES[maxI];
+
+  fade(document.getElementById('rSection'), document.getElementById('qSection'), ()=>{
+    document.getElementById('archName').textContent=A.sym+' '+A.name;
+    document.getElementById('archName').style.color=A.color;
+    document.getElementById('rDesc').textContent=A.desc;
+
+    // dimensions
+    const dbox=document.getElementById('dimsBox');
+    dbox.innerHTML='<p class="dim-head">PSYCHOLOGICAL DIMENSIONS</p>';
+    A.dims.forEach(d=>{
+      const row=document.createElement('div');row.className='dim-row';
+      row.innerHTML=`
+        <div class="dim-lbls">
+          <span class="dim-lbl">${d.l}</span>
+          <span class="dim-lbl" style="color:${A.color}">${d.v}%</span>
+        </div>
+        <div class="dim-track">
+          <div class="dim-fill" data-v="${d.v}"></div>
+          <div class="dim-pip" data-v="${d.v}" style="background:${A.color};box-shadow:0 0 10px ${A.color}"></div>
+        </div>`;
+      dbox.appendChild(row);
+    });
+
+    // quotes
+    const qbox=document.getElementById('quotesBox');
+    qbox.innerHTML='<p class="q-head">RESONANT PHILOSOPHY</p>';
+    const pool=[A.quote,...EXTRA_QUOTES.sort(()=>Math.random()-.5).slice(0,2)];
+    pool.forEach(q=>{
+      const card=document.createElement('div');card.className='qt-card';
+      card.innerHTML=`<p class="qt-text">"${q.t}"</p><p class="qt-by">— ${q.a}</p>`;
+      qbox.appendChild(card);
+    });
+
+    // animate
+    setTimeout(()=>{
+      gsap.fromTo('#rEye',  {opacity:0,y:16},{opacity:1,y:0,duration:.6});
+      gsap.fromTo('#rTitle',{opacity:0,y:28},{opacity:1,y:0,duration:.8,delay:.1});
+      gsap.fromTo('#archName',{opacity:0,y:18},{opacity:1,y:0,duration:.8,delay:.25});
+      gsap.fromTo('#rDesc', {opacity:0},{opacity:1,duration:1,delay:.45});
+
+      setTimeout(()=>{
+        document.querySelectorAll('.dim-fill').forEach(el=>{
+          gsap.to(el,{width:el.dataset.v+'%',duration:1.2,ease:'power3.out'});
+        });
+        document.querySelectorAll('.dim-pip').forEach(el=>{
+          gsap.to(el,{left:el.dataset.v+'%',duration:1.2,ease:'power3.out'});
+        });
+      },700);
+
+      document.querySelectorAll('.qt-card').forEach((c,i)=>{
+        gsap.to(c,{opacity:1,y:0,duration:.7,delay:.9+i*.2,ease:'power2.out'});
+      });
+    },500);
+  });
+
+  try{localStorage.removeItem('pd_qi');localStorage.removeItem('pd_ans');}catch(e){}
+}
+
+function restart(){
+  qi=0; answers=new Array(50).fill(-1); scores=new Array(6).fill(0);
+  fade(document.getElementById('hero'), document.getElementById('rSection'));
+}
+
+function share(){
+  calcScores();
+  const A=ARCHETYPES[scores.indexOf(Math.max(...scores))];
+  const txt=`I descended through 50 deep psychological questions and emerged as "${A.name}". How Deep Is Your Mind?`;
+  if(navigator.share) navigator.share({title:'How Deep Is Your Mind?',text:txt});
+  else if(navigator.clipboard){
+    navigator.clipboard.writeText(txt).then(()=>{
+      const b=document.querySelector('.r-btns .nav-btn');
+      const orig=b.textContent; b.textContent='COPIED ✓';
+      setTimeout(()=>b.textContent=orig,2000);
+    });
+  }
+}
+
+/* ============================================================
+   EASTER EGG — Konami Code
+============================================================ */
+let ks=[];
+const KK=[38,38,40,40,37,39,37,39,66,65];
+document.addEventListener('keydown',e=>{
+  ks.push(e.keyCode); ks=ks.slice(-10);
+  if(ks.join()===KK.join()){
+    gsap.to('body',{filter:'hue-rotate(180deg)',duration:1.5,yoyo:true,repeat:4,onComplete:()=>{document.body.style.filter='';}});
+    const t=document.getElementById('toast');
+    t.style.display='block';
+    gsap.fromTo(t,{opacity:0,y:20},{opacity:1,y:0,duration:.5});
+    setTimeout(()=>gsap.to(t,{opacity:0,duration:.5,onComplete:()=>{t.style.display='none';}}),2800);
+  }
+});
+
+/* ============================================================
+   LOAD SAVED PROGRESS
+============================================================ */
+function checkSaved(){
+  try{
+    const savedAns=localStorage.getItem('pd_ans');
+    const savedQi=localStorage.getItem('pd_qi');
+    if(savedAns&&savedQi){
+      const parsed=JSON.parse(savedAns);
+      const idx=parseInt(savedQi);
+      const done=parsed.filter(a=>a!==-1).length;
+      if(done>0&&done<50){
+        answers=parsed;
+        const rb=document.getElementById('resumeBtn');
+        rb.style.display='block';
+        rb.textContent='↩ RESUME FROM QUESTION '+String(done+1).padStart(2,'0');
+        gsap.fromTo(rb,{opacity:0,y:12},{opacity:1,y:0,duration:.7,delay:1.6});
+      }
+    }
+  }catch(e){}
+}
+
+/* ============================================================
+   INIT
+============================================================ */
+window.addEventListener('DOMContentLoaded',()=>{
+  initThree();
+  initCursor();
+  runLoad();
+  gsap.set(['#hEye','#hTitle','#hSub','#hBtn','#hScroll'],{opacity:0});
+
+  /* hide cursors on touch */
+  window.addEventListener('touchstart',()=>{
+    document.getElementById('cur').style.display='none';
+    document.getElementById('cur2').style.display='none';
+  },{once:true});
+
+  setTimeout(checkSaved, 2200);
+});
+</script>
+</body>
+</html>
